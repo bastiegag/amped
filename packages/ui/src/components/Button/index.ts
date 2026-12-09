@@ -1,2 +1,2 @@
-export { Button, buttonVariants } from "./Button";
-export type { ButtonProps } from "./Button";
+export { Button, buttonVariants } from "./Button.js";
+export type { ButtonProps } from "./Button.js";
