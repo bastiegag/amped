@@ -24,7 +24,7 @@ Install Chromium once with `pnpm exec playwright install chromium` (Linux CI als
 
 ## Consumption
 
-The package exports ESM, declarations, and a precompiled stylesheet. Import `@amped/ui/styles.css` once in the application, then import components from `@amped/ui`. Tailwind is not required in the consuming application. Override the documented CSS custom properties after the stylesheet, or apply `data-ui-theme="dark"` (or a `dark` class) to an ancestor. Use `data-ui-theme="light"` for a nested light scope. No reset is included.
+The package exports ESM, declarations, and a precompiled stylesheet. Import `@amped/ui/styles.css` once in the application, then import components from `@amped/ui`. Tailwind is not required in the consuming application. Override the documented CSS custom properties after the stylesheet, or apply `data-ui-theme="dark"` to an ancestor. Use `data-ui-theme="light"` for a nested light scope. No global color scheme or reset is included.
 
 For Next.js App Router, import the stylesheet in the root layout; interactive callers belong in a client component. The current Button has no intrinsic client-only behavior and can render on the server. Validate future client entry points and their emitted directives in an actual Next.js build before publishing.
 
