@@ -28,7 +28,7 @@ describe("Button", () => {
 
   it("uses the dark reference theme from an ancestor", () => {
     render(
-      <div className="dark">
+      <div data-ui-theme="dark">
         <Button>Save</Button>
       </div>,
     );

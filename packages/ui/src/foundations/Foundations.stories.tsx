@@ -11,7 +11,7 @@ const panel: CSSProperties = {
   background: "var(--ui-background)",
   color: "var(--ui-foreground)",
   fontFamily: "var(--ui-font-sans)",
-  padding: "var(--ui-space-6)",
+  padding: "calc(var(--ui-spacing) * 6)",
 };
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -126,10 +126,10 @@ export const TypographyAndLayout: Story = {
       <Section title="Spacing">
         {["1", "2", "3", "4", "6", "8"].map((size) => (
           <div key={size} className="foundation-measure">
-            <code>--ui-space-{size}</code>
+            <code>--ui-spacing × {size}</code>
             <span
               aria-hidden="true"
-              style={{ width: `var(--ui-space-${size})` }}
+              style={{ width: `calc(var(--ui-spacing) * ${size})` }}
             />
           </div>
         ))}

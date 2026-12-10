@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
+import { cdp } from "vitest/browser";
 import axe from "axe-core";
 import { Button } from "../components/Button/Button";
 import "./styles.css";
@@ -32,6 +33,115 @@ function color(scope: HTMLElement, token: string) {
 }
 
 describe("foundations", () => {
+  it("does not change the application's color scheme or generic dark scopes", () => {
+    render(
+      <>
+        <input aria-label="Outside" />
+        <div className="dark">
+          <input aria-label="Application dark" />
+          <Button>Default theme</Button>
+        </div>
+        <div data-ui-theme="dark">
+          <input aria-label="Amped dark" />
+          <div data-ui-theme="light">
+            <input aria-label="Amped light" />
+          </div>
+        </div>
+      </>,
+    );
+    const rootScheme = getComputedStyle(document.documentElement).colorScheme;
+    expect(rootScheme).toBe("normal");
+    expect(getComputedStyle(screen.getByLabelText("Outside")).colorScheme).toBe(
+      rootScheme,
+    );
+    expect(
+      getComputedStyle(screen.getByLabelText("Application dark")).colorScheme,
+    ).toBe(rootScheme);
+    expect(
+      getComputedStyle(screen.getByText("Default theme")).backgroundColor,
+    ).toBe("rgb(38, 38, 38)");
+    expect(
+      getComputedStyle(screen.getByLabelText("Amped dark")).colorScheme,
+    ).toBe("dark");
+    expect(
+      getComputedStyle(screen.getByLabelText("Amped light")).colorScheme,
+    ).toBe("light");
+  });
+
+  it("uses scoped typography and spacing tokens in both button sizes", () => {
+    render(
+      <>
+        <Button size="sm">Default small</Button>
+        <div data-testid="custom">
+          <Button size="sm">Custom small</Button>
+          <Button>Custom medium</Button>
+          <div data-testid="nested">
+            <Button>Nested</Button>
+          </div>
+          <span
+            data-testid="measure"
+            style={{ width: "calc(var(--ui-spacing) * 4)", display: "block" }}
+          />
+        </div>
+      </>,
+    );
+    const scope = screen.getByTestId("custom");
+    scope.style.setProperty("--ui-font-sans", "serif");
+    scope.style.setProperty("--ui-font-size-sm", "18px");
+    scope.style.setProperty("--ui-font-size-base", "20px");
+    scope.style.setProperty("--ui-font-weight-medium", "700");
+    scope.style.setProperty("--ui-line-height-normal", "2");
+    scope.style.setProperty("--ui-spacing", "5px");
+    screen.getByTestId("nested").style.setProperty("--ui-spacing", "6px");
+    const small = getComputedStyle(screen.getByText("Custom small"));
+    const medium = getComputedStyle(screen.getByText("Custom medium"));
+    expect(small.fontFamily).toBe("serif");
+    expect(small.fontSize).toBe("18px");
+    expect(small.fontWeight).toBe("700");
+    expect(small.lineHeight).toBe("36px");
+    expect(small.paddingLeft).toBe("15px");
+    expect(small.minHeight).toBe("45px");
+    expect(medium.fontSize).toBe("20px");
+    expect(medium.lineHeight).toBe("40px");
+    expect(medium.paddingLeft).toBe("20px");
+    expect(medium.minHeight).toBe("55px");
+    expect(getComputedStyle(screen.getByTestId("measure")).width).toBe("20px");
+    expect(getComputedStyle(screen.getByText("Nested")).paddingLeft).toBe(
+      "24px",
+    );
+    expect(
+      getComputedStyle(screen.getByText("Default small")).paddingLeft,
+    ).toBe("12px");
+  });
+
+  it("respects reduced motion while retaining customizable normal transitions", async () => {
+    const session = cdp();
+    try {
+      await session.send("Emulation.setEmulatedMedia", {
+        features: [{ name: "prefers-reduced-motion", value: "no-preference" }],
+      });
+      const { container } = render(<Button>Motion</Button>);
+      container.style.setProperty("--ui-motion-duration", "420ms");
+      container.style.setProperty("--ui-motion-easing", "linear");
+      const button = screen.getByRole("button");
+      expect(matchMedia("(prefers-reduced-motion: reduce)").matches).toBe(
+        false,
+      );
+      expect(getComputedStyle(button).transitionDuration).toBe("0.42s, 0.42s");
+      expect(getComputedStyle(button).transitionTimingFunction).toBe(
+        "linear, linear",
+      );
+      await session.send("Emulation.setEmulatedMedia", {
+        features: [{ name: "prefers-reduced-motion", value: "reduce" }],
+      });
+      expect(matchMedia("(prefers-reduced-motion: reduce)").matches).toBe(true);
+      expect(getComputedStyle(button).transitionProperty).toBe("none");
+      expect(getComputedStyle(button).transitionDuration).toBe("0s");
+    } finally {
+      await session.send("Emulation.setEmulatedMedia", { features: [] });
+    }
+  });
+
   it("supports nested themes and local semantic and primitive overrides", () => {
     render(
       <div data-ui-theme="dark">

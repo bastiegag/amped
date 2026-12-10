@@ -16,6 +16,11 @@
   --color-focus: var(--ui-focus);
   --radius-control: var(--ui-radius-control);
   --font-sans: var(--ui-font-sans);
+  --text-sm: var(--ui-font-size-sm);
+  --text-sm--line-height: var(--ui-line-height-normal);
+  --text-base: var(--ui-font-size-base);
+  --text-base--line-height: var(--ui-line-height-normal);
+  --font-weight-medium: var(--ui-font-weight-medium);
   --spacing: var(--ui-spacing);
 }
 

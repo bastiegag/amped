@@ -1,12 +1,13 @@
 import type { Preview } from "@storybook/react-vite";
-import { withThemeByClassName } from "@storybook/addon-themes";
+import { withThemeByDataAttribute } from "@storybook/addon-themes";
 import "../../../packages/ui/src/foundations/styles.css";
 
 const preview: Preview = {
   tags: ["autodocs"],
   decorators: [
-    withThemeByClassName({
-      themes: { light: "", dark: "dark" },
+    withThemeByDataAttribute({
+      themes: { light: "light", dark: "dark" },
+      attributeName: "data-ui-theme",
       defaultTheme: "light",
     }),
   ],

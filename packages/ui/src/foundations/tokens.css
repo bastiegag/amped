@@ -32,12 +32,6 @@
   --ui-line-height-normal: 1.5;
   --ui-line-height-tight: 1.25;
   --ui-spacing: 0.25rem;
-  --ui-space-1: 0.25rem;
-  --ui-space-2: 0.5rem;
-  --ui-space-3: 0.75rem;
-  --ui-space-4: 1rem;
-  --ui-space-6: 1.5rem;
-  --ui-space-8: 2rem;
   --ui-radius-sm: 0.25rem;
   --ui-radius-control: 0.375rem;
   --ui-radius-lg: 0.75rem;
@@ -60,7 +54,6 @@
 
 :root,
 [data-ui-theme="light"] {
-  color-scheme: light;
   --ui-background: var(--ui-primitive-neutral-0);
   --ui-foreground: var(--ui-primitive-neutral-900);
   --ui-surface: var(--ui-primitive-neutral-100);
@@ -83,7 +76,6 @@
   --ui-elevation-2: 0 4px 12px rgb(0 0 0 / 0.2);
 }
 
-.dark,
 [data-ui-theme="dark"] {
   color-scheme: dark;
   --ui-background: var(--ui-primitive-neutral-900);
@@ -106,4 +98,8 @@
   --ui-focus: var(--ui-primitive-blue-300);
   --ui-elevation-1: 0 1px 3px rgb(0 0 0 / 0.4);
   --ui-elevation-2: 0 4px 12px rgb(0 0 0 / 0.5);
+}
+
+[data-ui-theme="light"] {
+  color-scheme: light;
 }
