@@ -1,0 +1,63 @@
+.foundation-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem;
+}
+
+.foundation-swatch,
+.foundation-radius {
+  height: 3rem;
+  border: 1px solid var(--ui-border);
+  background: var(--ui-primary);
+}
+
+.foundation-measure {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-block: 0.5rem;
+}
+
+.foundation-measure span {
+  height: 1rem;
+  background: var(--ui-primary);
+}
+
+.foundation-elevation {
+  padding: 1.5rem;
+  background: var(--ui-surface);
+}
+
+.foundation-motion-row {
+  display: flex;
+  gap: 1rem;
+}
+
+.foundation-motion {
+  padding: 1rem;
+  color: var(--ui-primary-foreground);
+  background: var(--ui-primary);
+  border: 0;
+  border-radius: var(--ui-radius-control);
+  transition: transform var(--ui-motion-duration) var(--ui-motion-easing);
+}
+
+.foundation-motion-slow {
+  transition-duration: var(--ui-motion-duration-slow);
+}
+
+.foundation-motion:hover {
+  transform: translateX(0.5rem);
+}
+
+.foundation-motion:focus-visible {
+  outline: var(--ui-focus-width) solid var(--ui-focus);
+  outline-offset: var(--ui-focus-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foundation-motion {
+    transition: none;
+    transform: none;
+  }
+}

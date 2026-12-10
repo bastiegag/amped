@@ -6,9 +6,40 @@ The public surface is `src/index.ts`; avoid imports from internal paths. Button 
 
 ## Styling and distribution
 
-The package emits ESM, declarations, `styles.css`, and standalone `tokens.css`. JavaScript dependencies are external, React and React DOM are peers, and CSS is marked as a side effect. Consumers import `@amped/ui/styles.css` explicitly and do not need Tailwind. It contains prefixed `ui:` utilities and no Tailwind preflight. Token defaults live on `:root`, with dark overrides under `.dark`; override `--ui-*` properties after the stylesheet or on a nearer ancestor. The tokens-only export is useful for custom integrations. Avoid loading both unnecessarily.
+The package emits ESM, declarations, `styles.css`, and standalone `tokens.css`. JavaScript dependencies are external, React and React DOM are peers, and CSS is marked as a side effect. Consumers import `@amped/ui/styles.css` explicitly and do not need Tailwind. It contains prefixed `ui:` utilities and no Tailwind preflight. Tailwind scans the entire `src/components` directory for package utilities, not consumer code. The tokens-only export is useful for custom integrations. Avoid loading both unnecessarily.
 
-Use semantic variables for colors, focus, typography, spacing, radius, elevation, motion, and stacking. Components expose `className`, variants, native props, and composition for extension. Custom classes must provide their own CSS; only utilities used by the package are compiled. `cn` merges both ordinary and `ui:`-prefixed Tailwind classes.
+Components expose `className`, variants, native props, and composition for extension. Custom classes must provide their own CSS; only utilities used by the package are compiled. `cn` merges both ordinary and `ui:`-prefixed Tailwind classes.
+
+## Tokens and themes
+
+All public custom properties are prefixed `--ui-`. Palette primitives are `--ui-primitive-{color}-{step}`; prefer semantic properties in components. The neutral scale runs from 0 (white) to 900 (near black). Reference themes map semantic colors to primitives. Add component-specific tokens only when a component genuinely needs a distinction not expressed by a shared token.
+
+| Family     | Public properties and intended use                                                                                                                                                                                     |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Color      | `background`/`foreground` for page surfaces, `surface`/`surface-foreground` for raised surfaces, `border` for boundaries, `primary` and `secondary` with `-foreground`, `-hover`, and `-active` for interactive fills. |
+| Status     | `success`, `warning`, `error`, `info` are foreground colors on `background` or `surface`; pair them with text or icons, not color alone.                                                                               |
+| Focus      | `focus`, `focus-width`, `focus-offset` define the visible outline. Verify contrast against the adjacent surface when customizing.                                                                                      |
+| Typography | `font-sans`, `font-mono`, `font-size-{sm,base,lg,xl}`, `font-weight-{regular,medium,bold}`, `line-height-{normal,tight}`.                                                                                              |
+| Layout     | `spacing` is the Tailwind spacing unit; `space-{1,2,3,4,6,8}` are explicit spacing values. `radius-{sm,control,lg,full}` and `elevation-{1,2}` cover shape and shadow.                                                 |
+| Responsive | `breakpoint-{sm,md,lg,xl}` document 40, 48, 64, and 80rem. CSS variables cannot be used in media query conditions; use the corresponding literal values in queries.                                                    |
+| Motion     | `motion-duration`, `motion-duration-slow`, `motion-easing`. Button suppresses its transition for `prefers-reduced-motion: reduce`.                                                                                     |
+| Stacking   | `z-{dropdown,sticky,overlay,dialog,tooltip}` reserve increasing stacking levels.                                                                                                                                       |
+
+Light is the `:root` default; `[data-ui-theme="dark"]` and the existing `.dark` class select the dark reference theme. `[data-ui-theme="light"]` explicitly restores light values inside a dark scope. Theme boundaries can be nested in either direction; use one theme selector per boundary. Theme selectors set `color-scheme` and custom properties, not global text or background styles. Applications choose where to apply `background` and `foreground`.
+
+Override semantic values after the package stylesheet at `:root` for an application theme, or on an element for a local override. A theme boundary deliberately resets semantic colors, so apply overrides on that boundary or below it. Primitive aliases are resolved where semantic properties are declared: to override a primitive for a subtree, place it on the theme boundary itself (or redeclare the affected semantic properties there). For example:
+
+```css
+[data-ui-theme="light"].brand {
+  --ui-primary: #005a45;
+  --ui-primary-hover: #004536;
+  --ui-primary-active: #00372b;
+  --ui-primary-foreground: #fff;
+  --ui-focus: #005a45;
+}
+```
+
+Custom themes must supply accessible color combinations for every state and adjacent surface. The reference themes target at least 4.5:1 for text and 3:1 for borders and focus against the reference background and surface. Disabled Button uses opacity and does not respond to hover or active; disabled controls are exempt from contrast requirements. Focus indicators may need additional treatment on custom adjacent colors. Reduced motion, forced colors, contrast, keyboard behavior and screen readers require manual verification alongside automated tests.
 
 Source distribution through a future shadcn-compatible registry would require consumers to compile Tailwind utilities and supply the tokens. No registry or publishing is implemented. No global reset is enabled by default.
 

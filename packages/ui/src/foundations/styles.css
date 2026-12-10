@@ -21,7 +21,8 @@
 
 @layer components {
   .ui-button {
-    transition: color var(--ui-motion-duration) var(--ui-motion-easing),
+    transition:
+      color var(--ui-motion-duration) var(--ui-motion-easing),
       background-color var(--ui-motion-duration) var(--ui-motion-easing);
   }
 
