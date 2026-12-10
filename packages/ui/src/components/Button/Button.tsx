@@ -3,7 +3,7 @@ import { forwardRef, type ComponentPropsWithoutRef } from "react";
 import { cn } from "../../utils/cn";
 
 export const buttonVariants = cva(
-  "ui-button ui:inline-flex ui:items-center ui:justify-center ui:rounded-control ui:border-0 ui:font-sans ui:font-medium ui:disabled:cursor-not-allowed ui:disabled:opacity-50",
+  "ui:inline-flex ui:items-center ui:justify-center ui:rounded-control ui:border-0 ui:font-sans ui:font-medium ui:transition-colors ui:duration-[var(--ui-motion-duration)] ui:ease-amped ui:focus-visible:outline-solid ui:focus-visible:[outline-width:var(--ui-focus-width)] ui:focus-visible:[outline-offset:var(--ui-focus-offset)] ui:focus-visible:outline-focus ui:motion-reduce:transition-none ui:disabled:cursor-not-allowed ui:disabled:opacity-50",
   {
     variants: {
       variant: {

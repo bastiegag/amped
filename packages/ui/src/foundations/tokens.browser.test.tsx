@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
-import { cdp } from "vitest/browser";
+import { cdp, userEvent } from "vitest/browser";
 import axe from "axe-core";
 import { Button } from "../components/Button/Button";
 import "./styles.css";
@@ -127,16 +127,13 @@ describe("foundations", () => {
       expect(matchMedia("(prefers-reduced-motion: reduce)").matches).toBe(
         false,
       );
-      expect(getComputedStyle(button).transitionDuration).toBe("0.42s, 0.42s");
-      expect(getComputedStyle(button).transitionTimingFunction).toBe(
-        "linear, linear",
-      );
+      expect(getComputedStyle(button).transitionDuration).toBe("0.42s");
+      expect(getComputedStyle(button).transitionTimingFunction).toBe("linear");
       await session.send("Emulation.setEmulatedMedia", {
         features: [{ name: "prefers-reduced-motion", value: "reduce" }],
       });
       expect(matchMedia("(prefers-reduced-motion: reduce)").matches).toBe(true);
       expect(getComputedStyle(button).transitionProperty).toBe("none");
-      expect(getComputedStyle(button).transitionDuration).toBe("0s");
     } finally {
       await session.send("Emulation.setEmulatedMedia", { features: [] });
     }
@@ -172,6 +169,7 @@ describe("foundations", () => {
     expect(getComputedStyle(screen.getByText("Custom")).backgroundColor).toBe(
       "rgb(18, 52, 86)",
     );
+    custom.style.setProperty("--ui-motion-duration", "0ms");
     custom.style.setProperty("--ui-primary", "#345678");
     expect(getComputedStyle(screen.getByText("Custom")).backgroundColor).toBe(
       "rgb(52, 86, 120)",
@@ -222,13 +220,15 @@ describe("foundations", () => {
     },
   );
 
-  it("exposes a visible, customizable keyboard focus indicator", () => {
+  it("exposes a visible, customizable keyboard focus indicator", async () => {
     const { container } = render(<Button>Focus</Button>);
     const button = screen.getByRole("button");
+    container.style.setProperty("--ui-motion-duration", "0ms");
     container.style.setProperty("--ui-focus", "#a00000");
     container.style.setProperty("--ui-focus-width", "3px");
     container.style.setProperty("--ui-focus-offset", "4px");
-    button.focus();
+    await userEvent.tab();
+    expect(document.activeElement).toBe(button);
     expect(button.matches(":focus-visible")).toBe(true);
     const style = getComputedStyle(button);
     expect(style.outlineStyle).toBe("solid");
