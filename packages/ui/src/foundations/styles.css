@@ -1,0 +1,18 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme) prefix(ui);
+@import "tailwindcss/utilities.css" layer(utilities) source(none) prefix(ui);
+@import "./tokens.css";
+@source '../components/Button/Button.tsx';
+
+@theme inline {
+  --color-primary: var(--ui-primary);
+  --color-primary-hover: var(--ui-primary-hover);
+  --color-primary-foreground: var(--ui-primary-foreground);
+  --color-secondary: var(--ui-secondary);
+  --color-secondary-hover: var(--ui-secondary-hover);
+  --color-secondary-foreground: var(--ui-secondary-foreground);
+  --color-focus: var(--ui-focus);
+  --radius-control: var(--ui-radius-control);
+  --font-sans: var(--ui-font-sans);
+  --spacing: var(--ui-spacing);
+}
