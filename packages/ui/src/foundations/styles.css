@@ -8,6 +8,7 @@
 @source not "../**/*.test.*";
 @source not "../**/*.spec.*";
 @source not "../**/*.fixture.*";
+@source not "../**/fixtures/**";
 @source not "../**/__fixtures__/**";
 
 @theme inline {
