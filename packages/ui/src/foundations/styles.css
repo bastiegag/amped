@@ -2,17 +2,37 @@
 @import "tailwindcss/theme.css" layer(theme) prefix(ui);
 @import "tailwindcss/utilities.css" layer(utilities) source(none) prefix(ui);
 @import "./tokens.css";
-@source '../components/Button/Button.tsx';
+@source "../components";
 
 @theme inline {
   --color-primary: var(--ui-primary);
   --color-primary-hover: var(--ui-primary-hover);
+  --color-primary-active: var(--ui-primary-active);
   --color-primary-foreground: var(--ui-primary-foreground);
   --color-secondary: var(--ui-secondary);
   --color-secondary-hover: var(--ui-secondary-hover);
+  --color-secondary-active: var(--ui-secondary-active);
   --color-secondary-foreground: var(--ui-secondary-foreground);
   --color-focus: var(--ui-focus);
   --radius-control: var(--ui-radius-control);
   --font-sans: var(--ui-font-sans);
   --spacing: var(--ui-spacing);
+}
+
+@layer components {
+  .ui-button {
+    transition: color var(--ui-motion-duration) var(--ui-motion-easing),
+      background-color var(--ui-motion-duration) var(--ui-motion-easing);
+  }
+
+  .ui-button:focus-visible {
+    outline: var(--ui-focus-width) solid var(--ui-focus);
+    outline-offset: var(--ui-focus-offset);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-button {
+      transition: none;
+    }
+  }
 }

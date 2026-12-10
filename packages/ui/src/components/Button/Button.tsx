@@ -3,14 +3,14 @@ import { forwardRef, type ComponentPropsWithoutRef } from "react";
 import { cn } from "../../utils/cn";
 
 export const buttonVariants = cva(
-  "ui:inline-flex ui:items-center ui:justify-center ui:rounded-control ui:border-0 ui:font-sans ui:font-medium ui:transition-colors ui:focus-visible:outline-2 ui:focus-visible:outline-offset-2 ui:focus-visible:outline-focus ui:disabled:cursor-not-allowed ui:disabled:opacity-50 ui:motion-reduce:transition-none",
+  "ui-button ui:inline-flex ui:items-center ui:justify-center ui:rounded-control ui:border-0 ui:font-sans ui:font-medium ui:disabled:cursor-not-allowed ui:disabled:opacity-50",
   {
     variants: {
       variant: {
         primary:
-          "ui:bg-primary ui:text-primary-foreground ui:hover:bg-primary-hover",
+          "ui:bg-primary ui:text-primary-foreground ui:enabled:hover:bg-primary-hover ui:enabled:active:bg-primary-active",
         secondary:
-          "ui:bg-secondary ui:text-secondary-foreground ui:hover:bg-secondary-hover",
+          "ui:bg-secondary ui:text-secondary-foreground ui:enabled:hover:bg-secondary-hover ui:enabled:active:bg-secondary-active",
       },
       size: {
         sm: "ui:min-h-9 ui:px-3 ui:text-sm",
