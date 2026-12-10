@@ -2,13 +2,14 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { createRef } from "react";
 import axe from "axe-core";
+import { userEvent } from "vitest/browser";
 import { Button } from "./Button";
 import "../../foundations/styles.css";
 
 afterEach(cleanup);
 
 describe("Button", () => {
-  it("uses native button semantics and supports keyboard focus", () => {
+  it("uses native button semantics and supports keyboard focus", async () => {
     const onClick = vi.fn();
     const ref = createRef<HTMLButtonElement>();
     render(
@@ -20,7 +21,7 @@ describe("Button", () => {
     expect(ref.current).toBe(button);
     expect(button.getAttribute("type")).toBe("button");
     expect(getComputedStyle(button).backgroundColor).toBe("rgb(38, 38, 38)");
-    button.focus();
+    await userEvent.tab();
     expect(document.activeElement).toBe(button);
     fireEvent.click(button);
     expect(onClick).toHaveBeenCalledOnce();
@@ -28,7 +29,7 @@ describe("Button", () => {
 
   it("uses the dark reference theme from an ancestor", () => {
     render(
-      <div className="dark">
+      <div data-ui-theme="dark">
         <Button>Save</Button>
       </div>,
     );

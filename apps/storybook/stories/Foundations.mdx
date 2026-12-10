@@ -5,8 +5,12 @@ import { Meta } from "@storybook/addon-docs/blocks";
 # Foundations
 
 The neutral reference theme defines `--ui-*` custom properties in `tokens.css`.
-Override them to match your product. Add a `dark` class to an ancestor to use
-the dark reference values. The package stylesheet does not include a reset.
+Use `data-ui-theme="dark"` for dark and `data-ui-theme="light"` to restore
+light inside a dark scope. Override semantic properties at a theme boundary to
+match your product. The package stylesheet does not set a global color scheme
+or include a reset.
 
-Tokens cover color, typography, spacing, radius, elevation, focus, motion, and
-overlay stacking. See the architecture documentation for distribution details.
+Explore the **Foundations / Visual reference** stories for palettes, semantic
+colors, typography, spacing, radius, elevation, focus, motion, and customization.
+See `docs/ARCHITECTURE.md` for the token contract, contrast guidance, and
+distribution details.
