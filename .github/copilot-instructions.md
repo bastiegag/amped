@@ -12,6 +12,7 @@
 - Avoid unnecessary runtime dependencies and application-specific logic. Run the workspace checks and both builds before review.
 
 <!-- BEGIN SHARED COPILOT INSTRUCTIONS -->
+
 # Shared Copilot instructions
 
 ## Engineering
